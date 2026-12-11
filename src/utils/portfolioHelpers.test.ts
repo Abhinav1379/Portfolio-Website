@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { portfolioData } from '../data/portfolioData';
 import {
+  getProjectLinks,
   getProjectMetaParts,
   getValidExternalUrl,
   getVisibleHigherEducation,
@@ -72,15 +73,28 @@ test('default portfolioData keeps optional fields empty and projects in exact or
     ['JARVIS', 'BlogDex', 'REVA IDEA Lab Website']
   );
 
-  assert.equal(
-    getValidExternalUrl(portfolioData.projects[0].url),
-    'https://github.com/Abhinav1379/Jarvis'
-  );
-  assert.equal(
-    getValidExternalUrl(portfolioData.projects[1].url),
-    'https://github.com/Abhinav1379/BlogDex'
-  );
-  assert.equal(getValidExternalUrl(portfolioData.projects[2].url), null);
+  assert.deepEqual(getProjectLinks(portfolioData.projects[0]), [
+    {
+      kind: 'repo',
+      label: 'View repository on GitHub',
+      href: 'https://github.com/Abhinav1379/Jarvis',
+    },
+  ]);
+
+  assert.deepEqual(getProjectLinks(portfolioData.projects[1]), [
+    {
+      kind: 'live',
+      label: 'Live Vercel app',
+      href: 'https://blog-dex.vercel.app/',
+    },
+    {
+      kind: 'repo',
+      label: 'GitHub repository',
+      href: 'https://github.com/Abhinav1379/BlogDex',
+    },
+  ]);
+
+  assert.deepEqual(getProjectLinks(portfolioData.projects[2]), []);
 
   assert.deepEqual(getProjectMetaParts(portfolioData.projects[2]), [
     '03',

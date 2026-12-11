@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
-import { getProjectMetaParts, getValidExternalUrl } from '../utils/portfolioHelpers';
+import { getProjectLinks, getProjectMetaParts } from '../utils/portfolioHelpers';
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
@@ -28,7 +28,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
         <div className="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
           {projects.map((project) => {
-            const validUrl = getValidExternalUrl(project.url);
+            const links = getProjectLinks(project);
             const metaParts = getProjectMetaParts(project);
 
             return (
@@ -78,16 +78,21 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
                 <div className="mt-auto pt-5">
                   <div className="border-t border-slate-200/80 pt-4">
-                    {validUrl ? (
-                      <a
-                        href={validUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-teal-800 underline-offset-4 transition-colors duration-150 hover:text-teal-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-                      >
-                        <span>{project.linkLabel ?? 'View project'}</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      </a>
+                    {links.length > 0 ? (
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                        {links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-teal-800 underline-offset-4 transition-colors duration-150 hover:text-teal-900 hover:underline whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
                     ) : (
                       <p className="flex min-h-10 items-center text-sm text-slate-500">
                         Link will be added once published

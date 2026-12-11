@@ -37,6 +37,9 @@ export interface ProjectItem {
   /** Leave empty ("") if no public link is available yet. */
   url: string;
   linkLabel?: string;
+  /** Optional live deployment URL (e.g., Vercel app). */
+  liveUrl?: string;
+  liveLinkLabel?: string;
 }
 
 export interface CertificationItem {
@@ -157,7 +160,9 @@ export const portfolioData: PortfolioData = {
         'React and Supabase social publishing app with authentication, posts, comments, moderation, and PostgreSQL row-level security.',
       stack: ['React', 'Supabase', 'PostgreSQL', 'Row-Level Security'],
       url: 'https://github.com/Abhinav1379/BlogDex',
-      linkLabel: 'View repository on GitHub',
+      linkLabel: 'GitHub repository',
+      liveUrl: 'https://blog-dex.vercel.app/',
+      liveLinkLabel: 'Live Vercel app',
     },
     {
       id: 'reva-idea-lab',

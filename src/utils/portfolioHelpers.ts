@@ -81,6 +81,39 @@ export function getVisiblePublicEmail(
   };
 }
 
+export interface ProjectLink {
+  kind: 'repo' | 'live';
+  label: string;
+  href: string;
+}
+
+/**
+ * Returns validated external links for a project (repository URL and optional live app URL).
+ */
+export function getProjectLinks(project: ProjectItem): ProjectLink[] {
+  const links: ProjectLink[] = [];
+  const repoHref = getValidExternalUrl(project.url);
+  const liveHref = getValidExternalUrl(project.liveUrl);
+
+  if (liveHref) {
+    links.push({
+      kind: 'live',
+      label: normalizeOptionalText(project.liveLinkLabel) ?? 'Live app',
+      href: liveHref,
+    });
+  }
+
+  if (repoHref) {
+    links.push({
+      kind: 'repo',
+      label: normalizeOptionalText(project.linkLabel) ?? 'View project',
+      href: repoHref,
+    });
+  }
+
+  return links;
+}
+
 /**
  * Formats project metadata items (excluding empty values) for unboxed typographic display.
  */
